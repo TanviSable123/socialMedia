@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseBoard Social</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Mini Social Platform</p>
+        <h1>PulseBoard</h1>
+      </div>
+      <label class="account-switcher">
+        <span>Acting as</span>
+        <select id="current-user"></select>
+      </label>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="profile-panel" id="active-profile"></section>
+        <section>
+          <div class="section-heading">
+            <h2>People</h2>
+          </div>
+          <div class="people-list" id="people-list"></div>
+        </section>
+      </aside>
+
+      <section class="feed">
+        <form class="composer" id="post-form">
+          <textarea id="post-content" maxlength="280" placeholder="Share an update..." required></textarea>
+          <div class="composer-actions">
+            <span id="post-count">0/280</span>
+            <button type="submit">Post</button>
+          </div>
+        </form>
+
+        <div class="feed-header">
+          <h2 id="feed-title">Latest Posts</h2>
+          <button class="ghost-button" id="show-feed" type="button">All Posts</button>
+        </div>
+        <div id="posts" class="posts"></div>
+      </section>
+    </main>
+
+    <template id="post-template">
+      <article class="post-card">
+        <div class="post-author"></div>
+        <p class="post-content"></p>
+        <div class="post-actions">
+          <button class="like-button" type="button"></button>
+          <span class="comment-count"></span>
+        </div>
+        <div class="comments"></div>
+        <form class="comment-form">
+          <input maxlength="160" placeholder="Write a comment..." required />
+          <button type="submit">Comment</button>
+        </form>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
